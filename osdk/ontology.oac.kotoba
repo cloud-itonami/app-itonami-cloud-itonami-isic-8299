@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8299
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamibpotaskmatching.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8299")
+  (:iri-base "https://itonami.cloud/ns/itonami-bpo-task-matching#")
+
+  (class :itonami-bpo-task-matching/WorkRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/requestId)
+    (:required [:itonami-bpo-task-matching/requestId :itonami-bpo-task-matching/title :itonami-bpo-task-matching/category :itonami-bpo-task-matching/piiScope :itonami-bpo-task-matching/priority :itonami-bpo-task-matching/submittedAt :itonami-bpo-task-matching/status])
+    (:invariant "No TaskAssignment may be created unless every enabled gate in the RoutingGovernorPolicy evaluates to pass.")
+    (:meaning "Independent policy enforcement layer that wraps the TaskRouter-LLM advisor and gates all assignment decisions through sequential policy chec"))
+
+  (class :itonami-bpo-task-matching/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/operatorId)
+    (:required [:itonami-bpo-task-matching/operatorId :itonami-bpo-task-matching/displayName :itonami-bpo-task-matching/certificationTier :itonami-bpo-task-matching/weeklyCapacityHours :itonami-bpo-task-matching/currentLoadHours :itonami-bpo-task-matching/sanctionsScreeningPassed :itonami-bpo-task-matching/screeningCompletedAt :itonami-bpo-task-matching/requestId])
+    (:invariant "currentLoadHours + newTaskHours <= weeklyCapacityHours for every assignment.")
+    (:meaning "Policy gate that prevents assignment when the operator's currentLoadHours would exceed weeklyCapacityHours."))
+
+  (class :itonami-bpo-task-matching/RoutingGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/policyId)
+    (:required [:itonami-bpo-task-matching/policyId :itonami-bpo-task-matching/policyVersion :itonami-bpo-task-matching/clearanceTierGateEnabled :itonami-bpo-task-matching/capacityGateEnabled :itonami-bpo-task-matching/certificationClaimGateEnabled :itonami-bpo-task-matching/scopeGateEnabled :itonami-bpo-task-matching/sanctionsScreeningGateEnabled :itonami-bpo-task-matching/assignmentId])
+    (:invariant "Operator certificationTier >= requiredTier for every task requiring elevated handling.")
+    (:meaning "Policy gate that blocks assignment of tasks requiring specific certification tiers to operators lacking those certifications."))
+
+  (class :itonami-bpo-task-matching/TaskAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/assignmentId)
+    (:required [:itonami-bpo-task-matching/assignmentId :itonami-bpo-task-matching/assignedAt :itonami-bpo-task-matching/gatesPassed :itonami-bpo-task-matching/gatesFailed :itonami-bpo-task-matching/llmAdvisorConfidence :itonami-bpo-task-matching/governorApproved])
+    (:invariant "Operator clearance scope must be a superset of the WorkRequest piiScope.")
+    (:meaning "Policy gate that enforces PII scope boundaries, preventing routing of HIPAA/PCI-DSS tasks to operators without matching clearance."))
+
+  (class :itonami-bpo-task-matching/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/ledgerEntryId)
+    (:required [:itonami-bpo-task-matching/ledgerEntryId :itonami-bpo-task-matching/event :itonami-bpo-task-matching/actorId :itonami-bpo-task-matching/occurredAt :itonami-bpo-task-matching/immutable :itonami-bpo-task-matching/assignmentId :itonami-bpo-task-matching/policyId])
+    (:invariant "sanctionsScreeningPassed must be true before any assignment is created.")
+    (:meaning "Policy gate that blocks assignment to any operator whose sanctionsScreeningPassed is false."))
+
+  (class :itonami-bpo-task-matching/OperatorScreeningResult
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-bpo-task-matching/DomainGovernedArtifact])
+    (:primary-key :itonami-bpo-task-matching/screeningId)
+    (:required [:itonami-bpo-task-matching/screeningId :itonami-bpo-task-matching/screeningDate :itonami-bpo-task-matching/overallResult :itonami-bpo-task-matching/riskScore :itonami-bpo-task-matching/identityVerified :itonami-bpo-task-matching/operatorId])
+    (:invariant "Entries are never modified or deleted once written; immutable field is always true.")
+    (:meaning "Append-only immutable log of all governance decisions and state transitions, required by the blueprint's identity and audit-ledger technolog"))
+
+  (relation :itonami-bpo-task-matching/requestAssignedToOperator
+    (:from :itonami-bpo-task-matching/WorkRequest)
+    (:to :itonami-bpo-task-matching/OperatorProfile)
+    (:foreign-key :itonami-bpo-task-matching/requestId))
+
+  (relation :itonami-bpo-task-matching/assignmentGovernedByPolicy
+    (:from :itonami-bpo-task-matching/TaskAssignment)
+    (:to :itonami-bpo-task-matching/RoutingGovernorPolicy)
+    (:foreign-key :itonami-bpo-task-matching/assignmentId))
+
+  (relation :itonami-bpo-task-matching/assignmentRecordedInLedger
+    (:from :itonami-bpo-task-matching/TaskAssignment)
+    (:to :itonami-bpo-task-matching/AuditLedgerEntry)
+    (:foreign-key :itonami-bpo-task-matching/assignmentId))
+
+  (relation :itonami-bpo-task-matching/operatorScreenedViaResult
+    (:from :itonami-bpo-task-matching/OperatorProfile)
+    (:to :itonami-bpo-task-matching/OperatorScreeningResult)
+    (:foreign-key :itonami-bpo-task-matching/operatorId))
+
+  (relation :itonami-bpo-task-matching/policyAuditedInLedger
+    (:from :itonami-bpo-task-matching/RoutingGovernorPolicy)
+    (:to :itonami-bpo-task-matching/AuditLedgerEntry)
+    (:foreign-key :itonami-bpo-task-matching/policyId))
+
+  (action :itonami-bpo-task-matching/dispatch-task-to-operator
+    (:target :itonami-bpo-task-matching/TaskAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new TaskAssignment by evaluating all RoutingGovernor policy gates (clearance, capacity, certification, scope, sanctions) and assigning the WorkRequest to an eligible Oper"))
+
+  (action :itonami-bpo-task-matching/update-operator-capacity
+    (:target :itonami-bpo-task-matching/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjusts the currentLoadHours on an OperatorProfile to reflect newly accepted or released work, enforcing the weeklyCapacityHours ceiling."))
+
+  (action :itonami-bpo-task-matching/record-audit-entry
+    (:target :itonami-bpo-task-matching/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the AuditLedger capturing a governance decision, gate evaluation, or state transition."))
+
+  (action :itonami-bpo-task-matching/initiate-operator-screening
+    (:target :itonami-bpo-task-matching/OperatorScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a screening pass for an OperatorProfile, producing a new OperatorScreeningResult with identity verification, risk scoring, and sanctions check."))
+
+  (action :itonami-bpo-task-matching/revoke-task-assignment
+    (:target :itonami-bpo-task-matching/TaskAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active TaskAssignment, returning the WorkRequest to pending status and releasing the operator's capacity commitment."))
+
+)

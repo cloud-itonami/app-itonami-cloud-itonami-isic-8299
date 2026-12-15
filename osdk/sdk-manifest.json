@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-829-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8299",
+  "ontologySha256": "2eca64ecff393e9e7c8ebd07953073303576081c18caabfea1687b3bd5e5bfd2",
+  "ontologyMetadataSha256": "4cda55bfbc9f0bcf815a2f4cf09274edb594d7a3edb7f2234c959fd05a85e49b",
+  "sdkTreeSha256": "fe1f0fc3cabd9f0070e3ebfe2b124fd97125f97ef95d8c093220c19db8a20ae1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6ebdab66e7246512c9f3d08d78dd8b49ce790c45212b115ac1679fc3c9c5ab5d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "529eb2c8b1c3a7b5b29003cc0d04becd8a92309926d7b837ade8eed14cf7b081"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "06a8136cc0bb9d727f50bc06a382e107bfcf13673d03cf0520ef538f741dbd99"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchTaskToOperator.ts",
+      "sha256": "2110b525595211f5a241a97c2a6f46a0d4113def06079141f8d5247eaf96e827"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateOperatorScreening.ts",
+      "sha256": "ec8bc7c86e6fcc239186715dacbcafdb4bb91b0224edaccfa210f43afac79f86"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "47d70c8ee6c81de96505605f33057c90c31a9b0ce1dcda1602dae791c80f4474"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeTaskAssignment.ts",
+      "sha256": "726321c4c08093ec5701716c8f0fa39c5ada28f04b1103a4b1b46a36061662e0"
+    },
+    {
+      "path": "sdk/ontology/actions/updateOperatorCapacity.ts",
+      "sha256": "4c7d284bd17c722e690acc23524b5e6c11c34970329b39221d518d91d84f6b31"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9d2e17e86dbca462edd4acce76b5d919e72fe6a799586f866c314c2c72fa1e05"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d549419e825d0fdd4812ab734e627b4479145c79e2792b26396a4b93d9910029"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1f58c7c547e5658d911198a5335f19d1197b8747071e056b54a7cac6f1294a32"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "5357d53ff2b5e992443826e309e07566ace5d3182597d389c2d4755b63ce48f7"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorScreeningResult.ts",
+      "sha256": "f594c5fb763c613f57ee85f45a52860f760a32bc0e365ff1b60c8b30b85fbf3f"
+    },
+    {
+      "path": "sdk/ontology/objects/RoutingGovernorPolicy.ts",
+      "sha256": "0acdc3060273b5b7d7e8c7b24085dbcd088a39d0d3b8ffe9290513554f44f5c4"
+    },
+    {
+      "path": "sdk/ontology/objects/TaskAssignment.ts",
+      "sha256": "caac025d369f508229267de7e77aa1fd153e5a1ac8db95d9f1a6b4f6b89c467c"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkRequest.ts",
+      "sha256": "4b8bff6ac7cdac6e6faca42744575602260063c06938287a7dadc8a241c83307"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
