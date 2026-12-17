@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace revokeTaskAssignment {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedAt: {
-      displayName: 'AssignedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    assignmentId: {
-      displayName: 'AssignmentId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace revokeTaskAssignment {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,35 +47,41 @@ export namespace revokeTaskAssignment {
       nullable: false;
       type: 'string';
     };
-    gatesFailed: {
-      displayName: 'GatesFailed';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    gatesPassed: {
-      displayName: 'GatesPassed';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governorApproved: {
-      displayName: 'GovernorApproved';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    llmAdvisorConfidence: {
-      displayName: 'LlmAdvisorConfidence';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace revokeTaskAssignment {
   };
 
   /**
-   * Revokes an active TaskAssignment, returning the WorkRequest to pending status and releasing the operator's capacity commitment.
+   * Record a verified crosswalk edge from ISIC-8299.
    */
   export interface Params {
-    readonly assignedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly assignmentId: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gatesFailed: ActionParam.PrimitiveType<'integer'>;
-
-    readonly gatesPassed: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly llmAdvisorConfidence?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace revokeTaskAssignment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revokes an active TaskAssignment, returning the WorkRequest to pending status and releasing the operator's capacity commitment.
+     * Record a verified crosswalk edge from ISIC-8299.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: revokeTaskAssignment.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<revokeTaskAssignment.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Revokes an active TaskAssignment, returning the WorkRequest to pending status and releasing the operator's capacity commitment.
+ * Record a verified crosswalk edge from ISIC-8299.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} assignedAt
- * @param {ActionParam.PrimitiveType<"string">} assignmentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} gatesFailed
- * @param {ActionParam.PrimitiveType<"integer">} gatesPassed
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [governorApproved]
- * @param {ActionParam.PrimitiveType<"double">} [llmAdvisorConfidence]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface revokeTaskAssignment extends ActionDefinition<revokeTaskAssignment.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'revokeTaskAssignment';
-    description: "Revokes an active TaskAssignment, returning the WorkRequest to pending status and releasing the operator's capacity commitment.";
-    displayName: 'Revoke Task Assignment';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-8299.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      TaskAssignment: {
+      Isic8299CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: revokeTaskAssignment.ParamsDefinition;
-    rid: 'ri.action.revoke-task-assignment';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'revoke-task-assignment';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: revokeTaskAssignment.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'revokeTaskAssignment';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'revoke-task-assignment';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const revokeTaskAssignment: revokeTaskAssignment = {
-  apiName: 'revokeTaskAssignment',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'revoke-task-assignment',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

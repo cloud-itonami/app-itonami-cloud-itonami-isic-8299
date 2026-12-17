@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorProfile } from './OperatorProfile.js';
+import type { Isic8299ConceptNode } from './Isic8299ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorScreeningResult {
+export namespace Isic8299CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityVerified'
-    | 'operatorId'
-    | 'overallResult'
-    | 'riskScore'
-    | 'screeningDate'
-    | 'screeningId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly screenedOperator: $SingleLinkAccessor<OperatorProfile>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8299ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,39 +82,33 @@ export namespace OperatorScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly identityVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OverallResult'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly overallResult: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'TargetConceptCode'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScreeningId'
-     */
-    readonly screeningId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace OperatorScreeningResult {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorScreeningResult, OperatorScreeningResult.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8299CrosswalkEdge, Isic8299CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorScreeningResult.Props = keyof OperatorScreeningResult.Props,
-  > = $Osdk.Instance<OperatorScreeningResult, OPTIONS, K>;
+    K extends keyof Isic8299CrosswalkEdge.Props = keyof Isic8299CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8299CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorScreeningResult.Props = keyof OperatorScreeningResult.Props,
+    K extends keyof Isic8299CrosswalkEdge.Props = keyof Isic8299CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorScreeningResult extends $ObjectTypeDefinition {
+export interface Isic8299CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorScreeningResult';
-  primaryKeyApiName: 'screeningId';
+  apiName: 'Isic8299CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorScreeningResult.ObjectSet;
-    props: OperatorScreeningResult.Props;
-    linksType: OperatorScreeningResult.Links;
-    strictProps: OperatorScreeningResult.StrictProps;
-    requiredProps: 'screeningId';
-    apiName: 'OperatorScreeningResult';
-    description: 'The outcome of an operator screening pass, potentially sourced from cloud-itonami-isic-8291.';
-    displayName: 'Operator Screening Result';
+    objectSet: Isic8299CrosswalkEdge.ObjectSet;
+    props: Isic8299CrosswalkEdge.Props;
+    linksType: Isic8299CrosswalkEdge.Links;
+    strictProps: Isic8299CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8299CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8299 concepts to external registries.';
+    displayName: 'ISIC-8299 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,42 @@ export interface OperatorScreeningResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      screenedOperator: $ObjectMetadata.Link<OperatorProfile, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8299ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'screeningId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +217,33 @@ export interface OperatorScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityVerified'
+       *   display name: 'MappingRelation'
        */
-      identityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OverallResult'
+       *   display name: 'RepositoryAnchorId'
        */
-      overallResult: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'TargetConceptCode'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'TargetSchemeCode'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScreeningId'
-       */
-      screeningId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface OperatorScreeningResult extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorScreeningResult';
+    rid: 'ri.Isic8299CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'screeningId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorScreeningResult = {
+export const Isic8299CrosswalkEdge = {
   type: 'object',
-  apiName: 'OperatorScreeningResult',
+  apiName: 'Isic8299CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'screeningId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorScreeningResult',
+    rid: 'ri.Isic8299CrosswalkEdge',
   },
-} satisfies OperatorScreeningResult & { internalDoNotUseMetadata: { rid: string } } as OperatorScreeningResult;
+} satisfies Isic8299CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8299CrosswalkEdge;

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TaskAssignment } from './TaskAssignment.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic8299SchemeEntry } from './Isic8299SchemeEntry.js';
+import type { Isic8299CrosswalkEdge } from './Isic8299CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RoutingGovernorPolicy {
+export namespace Isic8299ConceptNode {
   export type PropertyKeys =
-    | 'assignmentId'
-    | 'capacityGateEnabled'
-    | 'certificationClaimGateEnabled'
-    | 'clearanceTierGateEnabled'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'policyId'
-    | 'policyVersion'
-    | 'sanctionsScreeningGateEnabled'
-    | 'scopeGateEnabled'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<TaskAssignment>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly crosswalkEdges: Isic8299CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8299SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assignmentId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityGateEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityGateEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationClaimGateEnabled'
+     *   display name: 'ClassificationCode'
      */
-    readonly certificationClaimGateEnabled: $PropType['boolean'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClearanceTierGateEnabled'
+     *   display name: 'ConceptNodeId'
      */
-    readonly clearanceTierGateEnabled: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -90,27 +91,33 @@ export namespace RoutingGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly policyId: $PropType['string'];
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanctionsScreeningGateEnabled'
+     *   display name: 'ParentConceptCode'
      */
-    readonly sanctionsScreeningGateEnabled: $PropType['boolean'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeGateEnabled'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeGateEnabled: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace RoutingGovernorPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RoutingGovernorPolicy, RoutingGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8299ConceptNode, Isic8299ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoutingGovernorPolicy.Props = keyof RoutingGovernorPolicy.Props,
-  > = $Osdk.Instance<RoutingGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isic8299ConceptNode.Props = keyof Isic8299ConceptNode.Props,
+  > = $Osdk.Instance<Isic8299ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoutingGovernorPolicy.Props = keyof RoutingGovernorPolicy.Props,
+    K extends keyof Isic8299ConceptNode.Props = keyof Isic8299ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RoutingGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isic8299ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RoutingGovernorPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isic8299ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RoutingGovernorPolicy.ObjectSet;
-    props: RoutingGovernorPolicy.Props;
-    linksType: RoutingGovernorPolicy.Links;
-    strictProps: RoutingGovernorPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'RoutingGovernorPolicy';
-    description: 'The policy artifact that gates task assignment decisions through clearance, capacity, certification, scope, and sanctions checks.';
-    displayName: 'Routing Governor Policy';
+    objectSet: Isic8299ConceptNode.ObjectSet;
+    props: Isic8299ConceptNode.Props;
+    linksType: Isic8299ConceptNode.Links;
+    strictProps: Isic8299ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic8299ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-8299 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +169,43 @@ export interface RoutingGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<TaskAssignment, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic8299CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8299SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentId'
+       *   display name: 'CanonicalLabel'
        */
-      assignmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityGateEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityGateEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationClaimGateEnabled'
+       *   display name: 'ClassificationCode'
        */
-      certificationClaimGateEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClearanceTierGateEnabled'
+       *   display name: 'ConceptNodeId'
        */
-      clearanceTierGateEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +233,33 @@ export interface RoutingGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'HierarchyDepth'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanctionsScreeningGateEnabled'
+       *   display name: 'ParentConceptCode'
        */
-      sanctionsScreeningGateEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeGateEnabled'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeGateEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface RoutingGovernorPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RoutingGovernorPolicy';
+    rid: 'ri.Isic8299ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RoutingGovernorPolicy = {
+export const Isic8299ConceptNode = {
   type: 'object',
-  apiName: 'RoutingGovernorPolicy',
+  apiName: 'Isic8299ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RoutingGovernorPolicy',
+    rid: 'ri.Isic8299ConceptNode',
   },
-} satisfies RoutingGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as RoutingGovernorPolicy;
+} satisfies Isic8299ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic8299ConceptNode;
