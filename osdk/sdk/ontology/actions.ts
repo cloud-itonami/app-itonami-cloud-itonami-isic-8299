@@ -1,5 +1,3 @@
-export { dispatchTaskToOperator } from './actions/dispatchTaskToOperator.js';
-export { initiateOperatorScreening } from './actions/initiateOperatorScreening.js';
-export { recordAuditEntry } from './actions/recordAuditEntry.js';
-export { revokeTaskAssignment } from './actions/revokeTaskAssignment.js';
-export { updateOperatorCapacity } from './actions/updateOperatorCapacity.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorProfile } from './OperatorProfile.js';
+import type { Isic8299SchemeEntry } from './Isic8299SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkRequest {
+export namespace Isic8299Receipt {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'piiScope'
-    | 'priority'
-    | 'requestId'
-    | 'status'
-    | 'submittedAt'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operatorAssignments: OperatorProfile.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8299SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace WorkRequest {
     /**
      *   property status: active
      *
-     *   display name: 'PiiScope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly piiScope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'ReceiptId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'StorageBackend'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace WorkRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkRequest, WorkRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8299Receipt, Isic8299Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkRequest.Props = keyof WorkRequest.Props,
-  > = $Osdk.Instance<WorkRequest, OPTIONS, K>;
+    K extends keyof Isic8299Receipt.Props = keyof Isic8299Receipt.Props,
+  > = $Osdk.Instance<Isic8299Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkRequest.Props = keyof WorkRequest.Props,
+    K extends keyof Isic8299Receipt.Props = keyof Isic8299Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkRequest extends $ObjectTypeDefinition {
+export interface Isic8299Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isic8299Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkRequest.ObjectSet;
-    props: WorkRequest.Props;
-    linksType: WorkRequest.Links;
-    strictProps: WorkRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'WorkRequest';
-    description: 'An incoming task or job request submitted by a business entity for dispatch to the operator pool.';
-    displayName: 'Work Request';
+    objectSet: Isic8299Receipt.ObjectSet;
+    props: Isic8299Receipt.Props;
+    linksType: Isic8299Receipt.Links;
+    strictProps: Isic8299Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8299Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8299.';
+    displayName: 'ISIC-8299 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface WorkRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatorAssignments: $ObjectMetadata.Link<OperatorProfile, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8299SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface WorkRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PiiScope'
+       *   display name: 'OntologyVerificationState'
        */
-      piiScope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'ReceiptId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SchemeEntryId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'StorageBackend'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface WorkRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkRequest';
+    rid: 'ri.Isic8299Receipt';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkRequest = {
+export const Isic8299Receipt = {
   type: 'object',
-  apiName: 'WorkRequest',
+  apiName: 'Isic8299Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkRequest',
+    rid: 'ri.Isic8299Receipt',
   },
-} satisfies WorkRequest & { internalDoNotUseMetadata: { rid: string } } as WorkRequest;
+} satisfies Isic8299Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8299Receipt;
