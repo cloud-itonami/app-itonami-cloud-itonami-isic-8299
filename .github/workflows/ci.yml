@@ -12,10 +12,8 @@ name: ci
 # PUBLIC, so the test job reconstructs the workspace layout by checking them
 # out into the expected relative paths — no token needed.
 
+# Manual only: the checks run from .awai/ci.json on the Awai VM plane (AWAI-4466).
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
